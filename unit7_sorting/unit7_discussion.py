@@ -28,6 +28,8 @@ def bubble_sort(lst):
     - Add meaningful comments.
 
     """
+
+
     pass
 
 
@@ -45,7 +47,14 @@ def merge_sort(lst):
     - Add meaningful comments.
 
     """
-    pass
+    length = len(lst)
+    leflst = lst[:length//2] # 1st [0,1] [0] and [1]
+    rlst = lst[(length//2):] # 1st [2,3] 2nd [2] and [3]
+    if length > 1:
+        return merge(merge_sort(leflst),merge_sort(rlst))
+    return lst
+
+
 
 
 def merge(left, right):
@@ -60,11 +69,32 @@ def merge(left, right):
     - Return the merged sorted list.
     - Add meaningful comments.
     """
-    pass
-
+    leftStart = 0
+    rightStart = 0
+    leftEnd = len(left) - 1
+    rightEnd = len(right) - 1
+    mergedlst = []
+    while leftStart <= leftEnd and rightStart <= rightEnd:
+        if left[leftStart] <= right[rightStart]:
+            mergedlst.append(left[leftStart])
+            leftStart+=1
+        else:
+            mergedlst.append(right[rightStart])
+            rightStart+=1
+    # while loop for if left is still full
+    while leftStart <= leftEnd:
+        mergedlst.append(left[leftStart])
+        leftStart+=1
+    # while loop for if right is still full
+    while rightStart <= rightEnd:
+        mergedlst.append(right[rightStart])
+        rightStart+=1
+    return mergedlst
 
 def main():
     print("=== UNIT 7: SORTING ALGORITHMS ===")
+    lst = [4,7,2,56,23,30,99]
+    print(merge_sort(lst))
 
     # ===============================
     # TODO (Student): DATASET #1
